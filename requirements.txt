@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+pytest>=7.4
+# V2 (text analysis)
+requests>=2.31
+beautifulsoup4>=4.12
+torch>=2.2
+transformers>=4.40
+# optional, paid, not used here: anthropic

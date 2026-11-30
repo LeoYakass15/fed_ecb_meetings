@@ -1,0 +1,13 @@
+bank,market,meetings,move_per_+0.1_tone,t_stat,r2,sample
+ECB,eur_2y_bp,217,0.677,2.157,0.021,all
+ECB,eur_10y_bp,217,0.731,2.616,0.033,all
+ECB,eurusd_pct,217,0.088,1.733,0.017,all
+Fed,us_2y_bp,181,0.755,2.808,0.055,all
+Fed,us_10y_bp,181,0.573,2.831,0.045,all
+Fed,eurusd_pct,181,-0.009,-0.332,0.001,all
+ECB,eur_2y_bp,173,0.87,2.553,0.041,holds
+ECB,eur_10y_bp,173,0.819,2.889,0.047,holds
+ECB,eurusd_pct,173,0.088,1.651,0.019,holds
+Fed,us_2y_bp,128,0.586,1.792,0.036,holds
+Fed,us_10y_bp,128,0.703,2.522,0.03,holds
+Fed,eurusd_pct,128,-0.016,-0.401,0.001,holds

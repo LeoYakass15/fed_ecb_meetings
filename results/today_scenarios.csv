@@ -1,0 +1,6 @@
+scenario,market_odds_%,fed_surprise_bp,ecb_surprise_bp,eurusd_move_%,spread_move_bp
+1. Both hike (as priced),66.94,5.12,3.95,-0.09,1.18
+"2. ECB skips, Fed hikes (Yakass view)",12.56,5.12,-21.05,-1.09,26.18
+"3. Fed skips, ECB hikes",17.26,-19.88,3.95,1.11,-23.82
+4. Both skip,3.24,-19.88,-21.05,0.11,1.18
+5. Dollar falls for other reasons,,0.0,0.0,3.0,0.0

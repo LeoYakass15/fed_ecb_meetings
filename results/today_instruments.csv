@@ -1,0 +1,4 @@
+,size,entry,max_loss,carry,upfront_cost
+a) Short EUR/USD 3M forward,$29m,forward 1.1206,stop at 1.1592 = $1m,+1.54%/yr,none
+b) EUR/USD 3M put spread,EUR 127m,"buy 1.1206 put (6.02%), sell 1.0970 put (6.52%)",premium 0.70% = $1.00m,time decay (negative),$1.00m
+c) Pay US / receive euro 1Y OIS,$23k per bp on each leg,"Sep 2027 policy rates priced: Fed 4.51%, ECB 3.08%",stop at 43bp against = $1m,"small, ignored here",none

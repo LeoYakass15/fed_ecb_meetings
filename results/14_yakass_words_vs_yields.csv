@@ -1,0 +1,4 @@
+,return_%,return_per_year_%,volatility_%,sharpe,max_drawdown_%,stops_hit
+V1 yields (2Y spread),15.13,0.71,3.08,0.23,-7.03,6.0
+V2 words (tone gap),12.54,0.59,2.77,0.21,-6.95,5.0
+V1 + V2 agree,10.19,0.48,2.07,0.23,-4.47,1.0

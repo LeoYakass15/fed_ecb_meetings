@@ -1,0 +1,114 @@
+Texts: 2011  |  sentences scored: 96,913  |  market data 2004-09-07 to 2026-11-20
+                texts  sentences  average_tone
+bank kind                                     
+ECB  accounts      98      20577         0.017
+     speech       959      16113         0.041
+     statement    227      23539         0.075
+Fed  minutes      182      29069         0.051
+     speech       358       5366        -0.010
+     statement    187       2249        -0.022
+
+== 1. What FOMC-RoBERTa reads ==
+      date bank   label                                                                                                                                                                                                                                                                                          sentence
+2006-10-05  ECB hawkish                                         More fundamentally, given the favourable momentum of real GDP growth observed over the past few quarters and the positive signs from labour markets, stronger than currently expected wage developments pose substantial upward risks to price stability.
+2006-11-02  ECB hawkish                                      More fundamentally, given the favourable momentum of real GDP growth observed over the past few quarters and the ongoing improvement in labour markets, stronger than currently expected wage developments pose substantial upward risks to price stability.
+2007-03-08  ECB hawkish                                                               More fundamentally, stronger than currently expected wage developments would pose significant upward risks to price stability, not least in view of the favourable momentum of real GDP growth observed over the past few quarters.
+2007-03-08  ECB hawkish                                                                                                                     Credible alertness is the essence of what we are doing, because we know that is the reason why our inflationary expectations are very solidly anchored, as everybody can see.
+2007-04-12  ECB hawkish                                                                More fundamentally, stronger than currently expected wage developments could pose significant upward risks to price stability, not least in view of the favourable momentum in labour markets observed over the past few quarters.
+2012-10-04  ECB  dovish The growth momentum is supported by our standard and non-standard monetary policy measures, but is expected to remain dampened by the necessary process of balance sheet adjustment in the financial and non-financial sectors, the existence of high unemployment and an uneven global recovery.
+2020-09-16  Fed  dovish                                                                                              The ongoing public health crisis will continue to weigh on economic activity, employment, and inflation in the near term, and poses considerable risks to the economic outlook over the medium term.
+2020-11-05  Fed  dovish                                                                                              The ongoing public health crisis will continue to weigh on economic activity, employment, and inflation in the near term, and poses considerable risks to the economic outlook over the medium term.
+2020-12-16  Fed  dovish                                                                                              The ongoing public health crisis will continue to weigh on economic activity, employment, and inflation in the near term, and poses considerable risks to the economic outlook over the medium term.
+2023-07-27  ECB  dovish                                                                                                                  Growth could also be slower if the effects of monetary policy are more forceful than expected, or if the world economy weakens and thereby dampens demand for euro area exports.
+2004-03-04  ECB neutral                                                                                                                                                                                                                                   Inflation expectations, in particular, deserve close attention.
+2004-11-04  ECB neutral                                                                                                                                                                                                                                       So, as far as direct price effects go, that is clear to me.
+2004-11-04  ECB neutral                                                                                                                                                                                                                                 As far as the indirect price effects go, this is not clear to me.
+2005-04-07  ECB neutral                                                                                                                                                                                  Mechanically, both growth and inflation are touched and there are a number of models that would give the impact.
+2005-10-06  ECB neutral                                                                                                                                                  Trichet: On the first question, we have the traditional dialectics between the immediate impact on headline inflation and the secondary effects.
+
+Share of sentences per label:
+label  dovish  hawkish  neutral
+bank                           
+ECB     0.245    0.307    0.448
+Fed     0.264    0.281    0.455
+
+Average statement tone by decision:
+bank        ECB    Fed
+decision              
+cut      -0.068 -0.111
+hold      0.057 -0.151
+hike      0.334  0.428
+
+Correlation of the statement tone with the rate change of the next 6 months:
+bank
+ECB   0.340
+Fed   0.190
+dtype: float64
+
+== 2. Market move on the meeting day per +0.1 of tone (bp, or % for EUR/USD) ==
+All meetings, controlling for the rate decision:
+bank     market  meetings  move_per_+0.1_tone  t_stat    r2
+ ECB  eur_2y_bp       217               0.677   2.157 0.021
+ ECB eur_10y_bp       217               0.731   2.616 0.033
+ ECB eurusd_pct       217               0.088   1.733 0.017
+ Fed   us_2y_bp       181               0.755   2.808 0.055
+ Fed  us_10y_bp       181               0.573   2.831 0.045
+ Fed eurusd_pct       181              -0.009  -0.332 0.001
+
+Meetings with no rate change (only words can surprise):
+bank     market  meetings  move_per_+0.1_tone  t_stat    r2
+ ECB  eur_2y_bp       173               0.870   2.553 0.041
+ ECB eur_10y_bp       173               0.819   2.889 0.047
+ ECB eurusd_pct       173               0.088   1.651 0.019
+ Fed   us_2y_bp       128               0.586   1.792 0.036
+ Fed  us_10y_bp       128               0.703   2.522 0.030
+ Fed eurusd_pct       128              -0.016  -0.401 0.001
+
+== 3. Divergence trade, $10m on EUR/USD, from 2005-06-01 ==
+                        total_pnl_$  of_which_spot_$  of_which_carry_$  of_which_costs_$  pnl_per_year_$  sharpe  max_drawdown_$  time_in_market_%  years
+V1 yields (2Y spread) 2,891,740.550    3,246,212.780      -242,472.220      -112,000.000     135,929.610   0.180  -2,229,935.690            72.360 21.270
+V2 words (tone gap)   2,942,870.330    3,436,800.880      -357,930.560      -136,000.000     138,333.020   0.190  -3,064,296.280            62.750 21.270
+V1 + V2 agree         1,568,312.440    1,942,534.670      -280,222.220       -94,000.000      73,720.340   0.140  -1,884,858.560            30.820 21.270
+
+P&L by year ($):
+      V1 yields (2Y spread)  V2 words (tone gap)  V1 + V2 agree
+date                                                           
+2005                -65,340              -79,150        233,343
+2006               -250,384              502,440        -84,072
+2007                803,593             -227,908        219,209
+2008               -522,740            2,423,757        702,005
+2009               -740,530           -2,155,045     -1,404,788
+2010              2,054,976               25,102        982,188
+2011                735,919            1,171,005        340,415
+2012               -629,328              -68,815       -316,822
+2013               -710,594             -422,654       -264,878
+2014                815,897              442,039        687,426
+2015               -167,423             -192,200        -13,380
+2016                216,081              310,174        423,940
+2017               -352,054              172,816       -174,079
+2018                818,829              794,803        607,041
+2019               -351,600              -14,563       -297,937
+2020               -254,914              321,617       -202,266
+2021                350,289              198,758        136,481
+2022                583,187              881,217        -82,881
+2023                415,210             -198,698        399,029
+2024                112,116              -60,292       -224,581
+2025                383,256             -601,119         91,705
+2026               -352,708             -280,412       -188,785
+
+Tone rule, other settings (sharpe):
+band           0.000  0.025  0.050  0.100
+lookback_days                            
+21             0.400  0.270  0.230  0.260
+63             0.220  0.150  0.190  0.310
+126            0.260  0.330  0.150 -0.220
+
+Yakass disciplined fund ($100m, vol sizing, 2% stop):
+                       return_%  return_per_year_%  volatility_%  sharpe  max_drawdown_%  stops_hit
+V1 yields (2Y spread)    15.130              0.710         3.080   0.230          -7.030      6.000
+V2 words (tone gap)      12.540              0.590         2.770   0.210          -6.950      5.000
+V1 + V2 agree            10.190              0.480         2.070   0.230          -4.470      1.000
+
+Today: tone index on 26 Nov 2026
+             ECB   Fed
+2026-11-26 0.386 0.411

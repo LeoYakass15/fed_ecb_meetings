@@ -1,0 +1,166 @@
+Data: 2014-01-02 to 2026-10-23, 97 Fed and 98 ECB meetings from 2015
+
+== 1. Meeting days vs normal days ==
+bank                 ECB   Fed
+meetings           96.00 95.00
+eurusd_meeting_pct  0.53  0.59
+eurusd_normal_pct   0.35  0.35
+own_2y_meeting_bp   3.41  5.52
+own_2y_normal_bp    2.11  3.22
+eurusd_ratio        1.51  1.67
+own_2y_ratio        1.61  1.71
+
+EUR/USD the day before the meeting:
+     mean_pct  t_stat  share_up
+ECB      0.05    0.91      0.49
+Fed      0.06    1.68      0.55
+
+EUR/USD reaction to the 2Y surprise:
+     eurusd_pct_per_10bp  correlation
+ECB                 0.40         0.27
+Fed                -0.48        -0.46
+
+== 2a. Follow the surprise (60 trades, $10m each) ==
+total_pnl_$           -1,699,085.01
+of_which_spot_$       -1,469,237.79
+of_which_carry_$        -109,847.22
+of_which_costs_$        -120,000.00
+pnl_per_year_$          -145,437.98
+sharpe                        -0.35
+max_drawdown_$        -2,751,500.53
+time_in_market_%              14.16
+years                         11.68
+trades                        60.00
+hit_rate_%                    45.00
+coin_flips_better_%           87.80
+dtype: float64
+
+== 2b. Divergence signal, $10m ==
+total_pnl_$         1,314,065.54
+of_which_spot_$     1,280,759.98
+of_which_carry_$       93,305.56
+of_which_costs_$      -60,000.00
+pnl_per_year_$        113,018.61
+sharpe                      0.17
+max_drawdown_$     -1,362,266.27
+time_in_market_%           72.42
+years                      11.63
+position_changes           50.00
+dtype: float64
+
+Sensitivity:
+ lookback_days  band_bp  total_pnl_$  sharpe  max_drawdown_$
+            21        0      2804932    0.31        -1770413
+            21       10      1912523    0.27        -1421525
+            21       25      -576412   -0.16        -1534396
+            63        0      2105918    0.24        -1393979
+            63       10      1314066    0.17        -1362266
+            63       25      1618151    0.28        -1281151
+           126        0        80015    0.01        -2108938
+           126       10       435672    0.05        -1890518
+           126       25       -45119   -0.01        -2317909
+
+== 3. Yakass, 2021-10-01 to 2022-12-31 ==
+                    return_%  return_per_year_%  volatility_%  sharpe  max_drawdown_%  stops_hit
+Yakass disciplined      6.76               5.50          5.01    1.10           -2.72       0.00
+Yakass aggressive      15.90              12.93         16.78    0.77          -10.29       0.00
+
+Meeting by meeting (Yakass disciplined):
+decision_day           after  spread_3m_change_bp eurusd                 action  position_$m
+  2021-10-29 ECB 28 Oct 2021                15.60 1.1552      sell EUR/USD $77m       -77.00
+  2021-11-04 Fed 03 Nov 2021                16.60 1.1546                   keep       -77.00
+  2021-12-16 Fed 15 Dec 2021                44.30 1.1309                   keep       -77.00
+  2021-12-17 ECB 16 Dec 2021                40.90 1.1277                   keep       -77.00
+  2022-01-27 Fed 26 Jan 2022                65.60 1.1141                   keep       -77.00
+  2022-02-04 ECB 03 Feb 2022                52.80 1.1455                   keep       -77.00
+  2022-03-11 ECB 10 Mar 2022                72.40 1.0937                   keep       -77.00
+  2022-03-17 Fed 16 Mar 2022                97.50 1.1110                   keep       -77.00
+  2022-04-18 ECB 14 Apr 2022                94.00 1.0785                   keep       -77.00
+  2022-05-05 Fed 04 May 2022                69.50 1.0507                   keep       -77.00
+  2022-06-10 ECB 09 Jun 2022               -10.10 1.0521 flip: buy EUR/USD $39m        39.00
+  2022-06-16 ECB 15 Jun 2022               -23.20 1.0531                   keep        39.00
+  2022-07-22 ECB 21 Jul 2022                -6.40 1.0225         close, go flat         0.00
+  2022-07-28 Fed 27 Jul 2022                18.20 1.0163      sell EUR/USD $35m       -35.00
+  2022-09-09 ECB 08 Sep 2022                29.90 1.0046                   keep       -35.00
+  2022-09-22 Fed 21 Sep 2022                31.90 0.9841                   keep       -35.00
+  2022-10-28 ECB 27 Oct 2022               -18.70 0.9934 flip: buy EUR/USD $32m        32.00
+  2022-11-03 Fed 02 Nov 2022                -4.20 0.9759         close, go flat         0.00
+  2022-12-15 Fed 14 Dec 2022               -21.90 1.0638       buy EUR/USD $30m        30.00
+  2022-12-16 ECB 15 Dec 2022               -40.00 1.0610                   keep        30.00
+
+== 3. Yakass, 2019-01-01 to 2019-12-31 ==
+                    return_%  return_per_year_%  volatility_%  sharpe  max_drawdown_%  stops_hit
+Yakass disciplined     -1.45              -1.47          2.11   -0.70           -3.02       1.00
+Yakass aggressive      -7.73              -7.86          8.14   -0.97          -12.29       0.00
+
+Meeting by meeting (Yakass disciplined):
+decision_day           after  spread_3m_change_bp eurusd                               action  position_$m
+  2019-01-25 ECB 24 Jan 2019               -32.20 1.1407                     buy EUR/USD $55m        55.00
+  2019-01-31 Fed 30 Jan 2019               -41.10 1.1454                                 keep        55.00
+  2019-03-08 ECB 07 Mar 2019               -39.50 1.1243                                 keep        55.00
+  2019-03-21 Fed 20 Mar 2019               -44.70 1.1361                                 keep        55.00
+  2019-04-11 ECB 10 Apr 2019               -23.30 1.1262                                 keep        55.00
+  2019-05-02 Fed 01 May 2019               -24.20 1.1184                                 keep        55.00
+  2019-06-07 ECB 06 Jun 2019               -50.00 1.1324                                 keep        55.00
+  2019-06-20 Fed 19 Jun 2019               -46.90 1.1284                                 keep        55.00
+  2019-07-24                                  NaN 1.1141                  STOP: cut the trade         0.00
+  2019-07-26 ECB 25 Jul 2019               -30.40 1.1121 stay flat (stopped out, same signal)         0.00
+  2019-08-01 Fed 31 Jul 2019               -22.00 1.1062 stay flat (stopped out, same signal)         0.00
+  2019-09-13 ECB 12 Sep 2019                -0.20 1.1074                            stay flat         0.00
+  2019-09-19 Fed 18 Sep 2019                 6.20 1.1046                            stay flat         0.00
+  2019-10-25 ECB 24 Oct 2019               -35.80 1.1081                     buy EUR/USD $71m        71.00
+  2019-10-31 Fed 30 Oct 2019               -41.00 1.1155                                 keep        71.00
+  2019-12-12 Fed 11 Dec 2019               -26.20 1.1115                                 keep        71.00
+  2019-12-13 ECB 12 Dec 2019               -22.70 1.1128                                 keep        71.00
+
+== 3. Yakass, 2015-04-01 to 2026-10-23 ==
+                    return_%  return_per_year_%  volatility_%  sharpe  max_drawdown_%  stops_hit
+Yakass disciplined      4.41               0.39          2.96    0.13           -6.44       4.00
+Yakass aggressive      16.23               1.42         13.01    0.11          -23.37       0.00
+
+Return by year (% of the fund):
+date                 2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+Yakass disciplined  -1.80  1.40 -1.50  3.90 -1.50 -4.80  2.40  5.10  1.70  1.50  0.70 -2.60
+Yakass aggressive  -13.00  4.30 -7.10 16.40 -7.80 -5.10  7.00 11.60  8.30  2.20  6.60 -7.10
+
+== 4a. What the market prices (WIRP, 29 Oct 2026) ==
+fed_meeting ecb_meeting  fed_priced_bp  ecb_priced_bp  divergence_bp
+ 2026-12-09  2026-12-17          19.90          21.00          -1.20
+ 2027-01-27  2027-02-04          28.00          27.10           0.90
+ 2027-03-17  2027-03-18          43.00          40.80           2.20
+ 2027-04-28  2027-04-29          49.60          46.90           2.70
+ 2027-06-09  2027-06-10          58.60          54.80           3.80
+ 2027-07-28  2027-07-22          60.70          58.50           2.20
+ 2027-09-15  2027-09-09          62.80          63.70          -1.00
+
+Signal of the backtest rule on 2026-10-23: 3-month change of the spread = +14.9bp -> short EUR/USD
+
+== 4b. Three ways to trade the view ==
+                                                    size                                               entry                    max_loss                  carry upfront_cost
+a) Short EUR/USD 3M forward                         $29m                                      forward 1.1206        stop at 1.1592 = $1m              +1.54%/yr         none
+b) EUR/USD 3M put spread                        EUR 127m     buy 1.1206 put (6.02%), sell 1.0970 put (6.52%)      premium 0.70% = $1.00m  time decay (negative)       $1.00m
+c) Pay US / receive euro 1Y OIS  $23k per bp on each leg  Sep 2027 policy rates priced: Fed 4.51%, ECB 3.08%  stop at 43bp against = $1m    small, ignored here         none
+
+== 4c. Scenarios for the Fed (9 Dec) and the ECB (17 Dec) ==
+                                       market_odds_%  fed_surprise_bp  ecb_surprise_bp  eurusd_move_%  spread_move_bp
+scenario                                                                                                             
+1. Both hike (as priced)                       66.94             5.12             3.95          -0.09            1.18
+2. ECB skips, Fed hikes (Yakass view)          12.56             5.12           -21.05          -1.09           26.18
+3. Fed skips, ECB hikes                        17.26           -19.88             3.95           1.11          -23.82
+4. Both skip                                    3.24           -19.88           -21.05           0.11            1.18
+5. Dollar falls for other reasons                NaN             0.00             0.00           3.00            0.00
+
+P&L at the end of December ($k):
+                                       a) forward  b) put spread  c) OIS spread  Yakass book
+scenario                                                                                    
+1. Both hike (as priced)                   100.00          14.00          27.00        77.00
+2. ECB skips, Fed hikes (Yakass view)      390.00         621.00         602.00       797.00
+3. Fed skips, ECB hikes                   -248.00        -553.00        -548.00      -672.00
+4. Both skip                                42.00         -97.00          27.00        48.00
+5. Dollar falls for other reasons         -797.00        -933.00           0.00      -398.50
+
+Expected P&L with the market's own odds ($k):
+a) forward       74.00
+b) put spread   -11.00
+c) OIS spread    -0.00
+Yakass book      37.00

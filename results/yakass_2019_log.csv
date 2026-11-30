@@ -1,0 +1,18 @@
+decision_day,after,spread_3m_change_bp,eurusd,action,position_$m
+2019-01-25,ECB 24 Jan 2019,-32.2,1.1407,buy EUR/USD $55m,55.0
+2019-01-31,Fed 30 Jan 2019,-41.1,1.1454,keep,55.0
+2019-03-08,ECB 07 Mar 2019,-39.5,1.1243,keep,55.0
+2019-03-21,Fed 20 Mar 2019,-44.7,1.1361,keep,55.0
+2019-04-11,ECB 10 Apr 2019,-23.3,1.1262,keep,55.0
+2019-05-02,Fed 01 May 2019,-24.2,1.1184,keep,55.0
+2019-06-07,ECB 06 Jun 2019,-50.0,1.1324,keep,55.0
+2019-06-20,Fed 19 Jun 2019,-46.9,1.1284,keep,55.0
+2019-07-24,,,1.1141,STOP: cut the trade,0.0
+2019-07-26,ECB 25 Jul 2019,-30.4,1.1121,"stay flat (stopped out, same signal)",0.0
+2019-08-01,Fed 31 Jul 2019,-22.0,1.1062,"stay flat (stopped out, same signal)",0.0
+2019-09-13,ECB 12 Sep 2019,-0.2,1.1074,stay flat,0.0
+2019-09-19,Fed 18 Sep 2019,6.2,1.1046,stay flat,0.0
+2019-10-25,ECB 24 Oct 2019,-35.8,1.1081,buy EUR/USD $71m,71.0
+2019-10-31,Fed 30 Oct 2019,-41.0,1.1155,keep,71.0
+2019-12-12,Fed 11 Dec 2019,-26.2,1.1115,keep,71.0
+2019-12-13,ECB 12 Dec 2019,-22.7,1.1128,keep,71.0
